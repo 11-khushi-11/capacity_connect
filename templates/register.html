@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+
+{% block public_content %}
+
+<div class="simple-auth">
+
+    <div class="auth-box">
+
+        <a class="brand"
+           href="{{ url_for('home') }}">
+
+            <span class="brand-mark">◈</span>
+
+            Capacity Connect
+
+        </a>
+
+
+        <h1>Create your account</h1>
+
+        <p>
+            Join the capacity-building learning platform.
+        </p>
+
+
+        <form method="post">
+
+            <label>
+                Full Name
+
+                <input
+                    name="name"
+                    required
+                    placeholder="Priya Sharma">
+            </label>
+
+
+            <label>
+                Email
+
+                <input
+                    name="email"
+                    type="email"
+                    required
+                    placeholder="name@example.com">
+            </label>
+
+
+            <label>
+                Password
+
+                <input
+                    name="password"
+                    type="password"
+                    minlength="6"
+                    required
+                    placeholder="Minimum 6 characters">
+            </label>
+
+
+            <label>
+                Role
+
+                <select name="role">
+
+                    <option value="trainee">
+                        Trainee
+                    </option>
+
+                    <option value="trainer">
+                        Trainer
+                    </option>
+
+                </select>
+
+            </label>
+
+
+            <button class="btn primary full">
+                Create Account
+            </button>
+
+        </form>
+
+
+        <p class="center">
+
+            Already registered?
+
+            <a href="{{ url_for('login') }}">
+                Login
+            </a>
+
+        </p>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,245 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-head">
+
+    <div>
+
+        <p class="eyebrow">
+            TRAINER PORTAL
+        </p>
+
+        <h1>
+            Welcome, {{ user['name'] }} 👋
+        </h1>
+
+        <p>
+            Here is an overview of your
+            training activities.
+        </p>
+
+    </div>
+
+</div>
+
+
+<div class="stats-grid">
+
+    <div class="stat">
+
+        <span>▣</span>
+
+        <b>
+            {{ courses|length }}
+        </b>
+
+        <small>
+            My Courses
+        </small>
+
+    </div>
+
+
+    <div class="stat">
+
+        <span>♙</span>
+
+        <b>
+            {{ trainees }}
+        </b>
+
+        <small>
+            Trainees
+        </small>
+
+    </div>
+
+
+    <div class="stat">
+
+        <span>◉</span>
+
+        <b>
+            {{ questions|length }}
+        </b>
+
+        <small>
+            Questions
+        </small>
+
+    </div>
+
+
+    <div class="stat">
+
+        <span>↗</span>
+
+        <b>
+            78%
+        </b>
+
+        <small>
+            Avg. Performance
+        </small>
+
+    </div>
+
+</div>
+
+
+<div class="two-col">
+
+
+<section class="card">
+
+    <div class="section-title">
+
+        <h3>
+            Recent Courses
+        </h3>
+
+        <a href="{{ url_for('courses') }}">
+            View All
+        </a>
+
+    </div>
+
+
+    {% for c in courses %}
+
+    <div class="list-row">
+
+        <span class="course-icon">
+            ◈
+        </span>
+
+
+        <div>
+
+            <b>
+                {{ c['title'] }}
+            </b>
+
+            <small>
+                {{ c['subject'] }}
+                •
+                {{ c['duration'] }}
+            </small>
+
+        </div>
+
+
+        <a href="{{ url_for(
+                    'course_detail',
+                    course_id=c['id']
+                ) }}">
+
+            ›
+
+        </a>
+
+    </div>
+
+    {% endfor %}
+
+</section>
+
+
+<section class="card">
+
+    <div class="section-title">
+
+        <h3>
+            Performance Overview
+        </h3>
+
+        <span>
+            Last 7 days
+        </span>
+
+    </div>
+
+
+    <div class="chart">
+
+        <i style="height:35%"></i>
+        <i style="height:52%"></i>
+        <i style="height:44%"></i>
+        <i style="height:68%"></i>
+        <i style="height:58%"></i>
+        <i style="height:75%"></i>
+        <i style="height:82%"></i>
+
+    </div>
+
+
+    <div class="chart-labels">
+
+        <span>Mon</span>
+        <span>Tue</span>
+        <span>Wed</span>
+        <span>Thu</span>
+        <span>Fri</span>
+        <span>Sat</span>
+        <span>Sun</span>
+
+    </div>
+
+</section>
+
+</div>
+
+
+<div class="quick-actions">
+
+    <a href="{{ url_for('question_bank') }}"
+       class="card action-card">
+
+        ☷
+
+        <b>
+            Question Bank
+        </b>
+
+        <small>
+            Create and manage MCQs
+        </small>
+
+    </a>
+
+
+    <a href="{{ url_for('create_assessment') }}"
+       class="card action-card">
+
+        ◉
+
+        <b>
+            Create Assessment
+        </b>
+
+        <small>
+            Add deadline and questions
+        </small>
+
+    </a>
+
+
+    <a href="{{ url_for('trainer_library') }}"
+       class="card action-card">
+
+        ▤
+
+        <b>
+            Trainer Library
+        </b>
+
+        <small>
+            Upload learning resources
+        </small>
+
+    </a>
+
+</div>
+
+{% endblock %}

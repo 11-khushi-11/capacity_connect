@@ -1,0 +1,321 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="breadcrumb">
+
+    <a href="{{ url_for('courses') }}">
+        Courses
+    </a>
+
+    /
+
+    {{ course['title'] }}
+
+</div>
+
+
+<div class="course-hero-card">
+
+    <div>
+
+        <span class="tag">
+            {{ course['subject'] }}
+        </span>
+
+
+        <h1>
+            {{ course['title'] }}
+        </h1>
+
+
+        <p>
+            {{ course['description'] }}
+        </p>
+
+
+        <small>
+
+            Trainer:
+            {{ course['trainer_name'] }}
+
+            •
+
+            {{ course['duration'] }}
+
+            •
+
+            {{ course['level'] }}
+
+        </small>
+
+    </div>
+
+
+    {% if not enrolled
+          and current_user['role']=='trainee' %}
+
+    <form method="post">
+
+        <input
+            type="hidden"
+            name="action"
+            value="enroll">
+
+        <button class="btn primary big">
+
+            Enroll Now
+
+        </button>
+
+    </form>
+
+    {% else %}
+
+        <span class="success-pill">
+            ✓ Enrolled
+        </span>
+
+    {% endif %}
+
+</div>
+
+
+<div class="tabs">
+
+    <span class="active">
+        Overview
+    </span>
+
+    <span>
+        Learning Materials
+    </span>
+
+    <span>
+        Assessment
+    </span>
+
+    <span>
+        Feedback
+    </span>
+
+</div>
+
+
+<div class="two-col">
+
+
+<section class="card">
+
+    <h3>
+        Learning Materials
+    </h3>
+
+
+    {% for r in resources %}
+
+    <a class="resource"
+       href="{{ url_for(
+            'uploaded_file',
+            filename=r['filename']
+       ) }}"
+       target="_blank">
+
+        <span>📄</span>
+
+        <div>
+
+            <b>{{ r['title'] }}</b>
+
+            <small>
+                {{ r['resource_type'] }}
+                •
+                {{ r['filename'] }}
+            </small>
+
+        </div>
+
+        <span>↓</span>
+
+    </a>
+
+    {% else %}
+
+    <div class="resource">
+
+        <span>▶</span>
+
+        <div>
+
+            <b>Video Lecture</b>
+
+            <small>
+                Introduction to
+                {{ course['subject'] }}
+            </small>
+
+        </div>
+
+    </div>
+
+
+    <div class="resource">
+
+        <span>📑</span>
+
+        <div>
+
+            <b>Presentation</b>
+
+            <small>
+                Course overview and
+                key concepts
+            </small>
+
+        </div>
+
+    </div>
+
+
+    <div class="resource">
+
+        <span>📕</span>
+
+        <div>
+
+            <b>Study Material</b>
+
+            <small>
+                Course notes and
+                reference material
+            </small>
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+</section>
+
+
+<section class="card">
+
+    <h3>
+        Assessments
+    </h3>
+
+
+    {% for a in assessments %}
+
+    <a class="list-row"
+       href="{{
+            url_for(
+                'take_assessment',
+                assessment_id=a['id']
+            )
+            if current_user['role']=='trainee'
+            else '#'
+       }}">
+
+        <span>◉</span>
+
+        <div>
+
+            <b>{{ a['title'] }}</b>
+
+            <small>
+
+                {{ a['duration'] }}
+                minutes
+
+                •
+
+                Deadline
+                {{ a['deadline'] }}
+
+            </small>
+
+        </div>
+
+        <span>›</span>
+
+    </a>
+
+    {% else %}
+
+    <div class="empty">
+
+        No assessments published yet.
+
+    </div>
+
+    {% endfor %}
+
+</section>
+
+</div>
+
+
+{% if current_user['role']=='trainee' %}
+
+<div class="card">
+
+    <h3>
+        Course Feedback
+    </h3>
+
+
+    <form method="post"
+          class="feedback-form">
+
+
+        <input
+            type="hidden"
+            name="action"
+            value="feedback">
+
+
+        <label>
+
+            Rating
+
+            <select name="rating">
+
+                <option>5</option>
+                <option>4</option>
+                <option>3</option>
+                <option>2</option>
+                <option>1</option>
+
+            </select>
+
+        </label>
+
+
+        <label>
+
+            Your feedback
+
+            <textarea
+                name="message"
+                required
+                placeholder="Tell us what you found useful...">
+            </textarea>
+
+        </label>
+
+
+        <button class="btn primary">
+
+            Submit Feedback
+
+        </button>
+
+    </form>
+
+</div>
+
+{% endif %}
+
+{% endblock %}

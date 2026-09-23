@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-head">
+
+    <div>
+
+        <p class="eyebrow">
+            ASSESSMENT BUILDER
+        </p>
+
+        <h1>
+            Create Assessment
+        </h1>
+
+        <p>
+            Build a subject-wise MCQ test
+            with a deadline and time limit.
+        </p>
+
+    </div>
+
+</div>
+
+
+<form method="post"
+      class="two-col">
+
+
+<section class="card form-grid">
+
+    <label>
+
+        Assessment Title
+
+        <input
+            name="title"
+            required
+            placeholder="C++ OOP Test">
+
+    </label>
+
+
+    <label>
+
+        Course
+
+        <select
+            name="course_id"
+            required>
+
+            {% for c in courses %}
+
+            <option value="{{ c['id'] }}">
+
+                {{ c['title'] }}
+
+            </option>
+
+            {% endfor %}
+
+        </select>
+
+    </label>
+
+
+    <label>
+
+        Deadline
+
+        <input
+            name="deadline"
+            type="datetime-local">
+
+    </label>
+
+
+    <label>
+
+        Time Limit (minutes)
+
+        <input
+            name="duration"
+            type="number"
+            value="20"
+            min="5">
+
+    </label>
+
+
+    <button class="btn primary">
+
+        Create Assessment
+
+    </button>
+
+</section>
+
+
+<section class="card">
+
+    <div class="section-title">
+
+        <h3>
+            Select Questions
+        </h3>
+
+        <span>
+            {{ questions|length }}
+            available
+        </span>
+
+    </div>
+
+
+    {% for q in questions %}
+
+    <label class="check-row">
+
+        <input
+            type="checkbox"
+            name="questions"
+            value="{{ q['id'] }}">
+
+
+        <span>
+
+            <b>
+                Q{{ loop.index }}.
+            </b>
+
+            {{ q['question'] }}
+
+
+            <em>
+                {{ q['difficulty'] }}
+            </em>
+
+        </span>
+
+    </label>
+
+    {% endfor %}
+
+</section>
+
+</form>
+
+{% endblock %}

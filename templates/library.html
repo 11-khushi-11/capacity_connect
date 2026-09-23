@@ -1,0 +1,180 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-head">
+
+    <div>
+
+        <p class="eyebrow">
+            TRAINER LIBRARY
+        </p>
+
+        <h1>
+            Learning Resources
+        </h1>
+
+        <p>
+            Upload recorded lectures,
+            presentations and study material.
+        </p>
+
+    </div>
+
+</div>
+
+
+<div class="two-col">
+
+
+<form method="post"
+      enctype="multipart/form-data"
+      class="card form-grid">
+
+
+    <h3>
+        Upload Resource
+    </h3>
+
+
+    <label>
+
+        Title
+
+        <input
+            name="title"
+            required
+            placeholder="Introduction to Python">
+
+    </label>
+
+
+    <label>
+
+        Course
+
+        <select
+            name="course_id"
+            required>
+
+            {% for c in courses %}
+
+            <option value="{{ c['id'] }}">
+
+                {{ c['title'] }}
+
+            </option>
+
+            {% endfor %}
+
+        </select>
+
+    </label>
+
+
+    <label>
+
+        Resource Type
+
+        <select name="resource_type">
+
+            <option>
+                Video Lecture
+            </option>
+
+            <option>
+                Presentation
+            </option>
+
+            <option>
+                Study Material
+            </option>
+
+        </select>
+
+    </label>
+
+
+    <label>
+
+        File
+
+        <input
+            name="file"
+            type="file"
+            required>
+
+    </label>
+
+
+    <button class="btn primary">
+
+        Upload to Library
+
+    </button>
+
+</form>
+
+
+<section class="card">
+
+    <h3>
+        Uploaded Resources
+    </h3>
+
+
+    {% for r in resources %}
+
+    <a class="resource"
+       href="{{ url_for(
+            'uploaded_file',
+            filename=r['filename']
+       ) }}"
+       target="_blank">
+
+        <span>
+            📄
+        </span>
+
+
+        <div>
+
+            <b>
+                {{ r['title'] }}
+            </b>
+
+            <small>
+
+                {{ r['resource_type'] }}
+
+                •
+
+                {{ r['course_title'] }}
+
+            </small>
+
+        </div>
+
+
+        <span>
+            ↗
+        </span>
+
+    </a>
+
+
+    {% else %}
+
+    <div class="empty">
+
+        No uploaded resources yet.
+
+    </div>
+
+    {% endfor %}
+
+</section>
+
+</div>
+
+{% endblock %}

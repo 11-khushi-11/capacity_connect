@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-head">
+
+    <div>
+        <p class="eyebrow">ADMIN • INTELLIGENCE</p>
+
+        <h1>Competency Mapping</h1>
+
+        <p>
+            Identify suitable trainers based on required subject competencies.
+        </p>
+    </div>
+
+</div>
+
+
+<div class="card">
+
+    <form class="mapping-search" method="get">
+
+        <label>
+            Subject
+
+            <select name="subject">
+
+                {% for s in subjects %}
+
+                <option value="{{ s }}">
+                    {{ s }}
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+        </label>
+
+
+        <button class="btn primary" type="submit">
+            Find Suitable Trainers
+        </button>
+
+    </form>
+
+
+    <div class="chips">
+
+        {% for skill in required %}
+
+        <span class="chip">
+            {{ skill }}
+        </span>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+
+
+<div class="card">
+
+    <div class="section-title">
+
+        <h3>Matching Trainers</h3>
+
+        <span>Based on profile skills</span>
+
+    </div>
+
+
+    {% for m in matches %}
+
+    <div class="match-row">
+
+        <div class="avatar">
+            {{ m.name[0] }}
+        </div>
+
+
+        <div class="grow">
+
+            <b>
+                {{ m.name }}
+            </b>
+
+            <small>
+                {{ m.skills }}
+            </small>
+
+
+            <div class="progress">
+
+                <i style="width: {{ m['score'] }}%;"></i>
+
+            </div>
+
+        </div>
+
+
+        <strong class="match-score">
+            {{ m.score }}%
+        </strong>
+
+
+        <button
+            class="btn outline small"
+            type="button"
+            onclick="alert('Trainer details: {{ m.name }}')">
+
+            View
+
+        </button>
+
+    </div>
+
+
+    {% else %}
+
+    <div class="empty">
+        No approved trainers found.
+    </div>
+
+    {% endfor %}
+
+</div>
+
+
+
+<div class="info-note">
+
+    Matching logic in this prototype compares required competencies
+    with trainer profile skills.
+
+    A production version can add qualification and experience weights.
+
+</div>
+
+
+{% endblock %}

@@ -1,0 +1,223 @@
+{% extends "base.html" %}
+
+{% block public_content %}
+
+<div class="landing">
+
+    <nav class="landing-nav">
+
+        <a class="brand">
+
+            <span class="brand-mark">◈</span>
+
+            Capacity Connect
+
+        </a>
+
+
+        <div class="nav-links">
+
+            <a href="#home">Home</a>
+
+            <a href="#about">About</a>
+
+            <a href="#features">Features</a>
+
+            <a href="#contact">Contact</a>
+
+            <a class="btn light"
+               href="{{ url_for('login') }}">
+                Login
+            </a>
+
+            <a class="btn primary"
+               href="{{ url_for('register') }}">
+                Register
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <section class="hero" id="home">
+
+        <div class="hero-copy">
+
+            <p class="eyebrow">
+                CAPACITY CONNECT • DIGITAL LEARNING
+            </p>
+
+
+            <h1>
+
+                Learn <span>|</span> Grow <span>|</span> Build
+
+                <br>
+
+                A Stronger Tomorrow
+
+            </h1>
+
+
+            <p>
+
+                A centralized digital platform for capacity
+                building, training and knowledge sharing.
+
+            </p>
+
+
+            <div>
+
+                <a class="btn primary big"
+                   href="{{ url_for('register') }}">
+
+                    Get Started →
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="hero-art">
+
+            <div class="sun"></div>
+
+            <div class="cloud c1"></div>
+
+            <div class="cloud c2"></div>
+
+            <div class="tower">
+
+                <i></i>
+                <i></i>
+                <i></i>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <section class="feature-strip"
+             id="features">
+
+        <div>
+
+            <b>▣ Quality Training</b>
+
+            <span>
+                Access structured learning materials
+                and resources.
+            </span>
+
+        </div>
+
+
+        <div>
+
+            <b>◎ Expert Guidance</b>
+
+            <span>
+                Learn from experienced trainers
+                and professionals.
+            </span>
+
+        </div>
+
+
+        <div>
+
+            <b>⌁ Track Progress</b>
+
+            <span>
+                Monitor your performance
+                and achievements.
+            </span>
+
+        </div>
+
+
+        <div>
+
+            <b>✦ Build Competencies</b>
+
+            <span>
+                Develop skills for a better future.
+            </span>
+
+        </div>
+
+    </section>
+
+
+    <section class="public-section"
+             id="about">
+
+        <p class="eyebrow">
+            ONE PLATFORM • THREE ROLES
+        </p>
+
+        <h2>
+            Learning that connects people,
+            skills and outcomes.
+        </h2>
+
+
+        <div class="role-cards">
+
+            <div>
+
+                <strong>🎓 Trainee</strong>
+
+                <p>
+                    Profile, courses, resources,
+                    MCQs, feedback and certificates.
+                </p>
+
+            </div>
+
+
+            <div>
+
+                <strong>👩‍🏫 Trainer</strong>
+
+                <p>
+                    Question bank, assessments,
+                    learning library and
+                    performance tracking.
+                </p>
+
+            </div>
+
+
+            <div>
+
+                <strong>🛡 Admin</strong>
+
+                <p>
+                    Approval, dashboards,
+                    announcements and
+                    competency mapping.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <footer id="contact">
+
+        CAPACITY CONNECT • SIH26075
+
+    </footer>
+
+</div>
+
+{% endblock %}

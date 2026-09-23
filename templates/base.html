@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+
+    <meta charset="utf-8">
+
+    <meta name="viewport"
+          content="width=device-width,initial-scale=1">
+
+    <title>
+        {{ title or "Capacity Connect" }}
+    </title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+
+<body>
+
+{% if current_user %}
+
+<div class="app-shell">
+
+    <aside class="sidebar">
+
+        <a class="brand"
+           href="{{ url_for('dashboard') }}">
+
+            <span class="brand-mark">◈</span>
+
+            <span>Capacity Connect</span>
+
+        </a>
+
+
+        <div class="role-pill">
+
+            {{ current_user['role']|title }}
+
+        </div>
+
+
+        <nav>
+
+            <a href="{{ url_for('dashboard') }}">
+                ⌂ Dashboard
+            </a>
+
+
+            {% if current_user['role']=='trainee' %}
+
+                <a href="{{ url_for('courses') }}">
+                    ▣ My Courses
+                </a>
+
+                <a href="{{ url_for('courses') }}">
+                    ◉ Assessments
+                </a>
+
+                <a href="{{ url_for('profile') }}">
+                    ◎ My Profile
+                </a>
+
+                <a href="{{ url_for('feedback') }}">
+                    ♡ Feedback
+                </a>
+
+                <a href="{{ url_for('certificates') }}">
+                    ▤ Certificates
+                </a>
+
+                <a href="{{ url_for('notification_page') }}">
+                    ♧ Notifications
+                </a>
+
+
+            {% elif current_user['role']=='trainer' %}
+
+                <a href="{{ url_for('courses') }}">
+                    ▣ My Courses
+                </a>
+
+                <a href="{{ url_for('question_bank') }}">
+                    ☷ Question Bank
+                </a>
+
+                <a href="{{ url_for('create_assessment') }}">
+                    ◉ Assessments
+                </a>
+
+                <a href="{{ url_for('trainer_library') }}">
+                    ▤ Trainer Library
+                </a>
+
+                <a href="{{ url_for('profile') }}">
+                    ◎ My Profile
+                </a>
+
+                <a href="{{ url_for('notification_page') }}">
+                    ♧ Notifications
+                </a>
+
+
+            {% else %}
+
+                <a href="{{ url_for('admin_users') }}">
+                    ♙ Users
+                </a>
+
+                <a href="{{ url_for('courses') }}">
+                    ▣ Courses
+                </a>
+
+                <a href="{{ url_for('question_bank') }}">
+                    ☷ Question Bank
+                </a>
+
+                <a href="{{ url_for('admin_users') }}">
+                    ◉ Assessments
+                </a>
+
+                <a href="{{ url_for('competency_mapping') }}">
+                    ✦ Competency Mapping
+                </a>
+
+                <a href="{{ url_for('announcements') }}">
+                    ♧ Announcements
+                </a>
+
+                <a href="{{ url_for('profile') }}">
+                    ⚙ Settings
+                </a>
+
+            {% endif %}
+
+        </nav>
+
+
+        <a class="logout"
+           href="{{ url_for('logout') }}">
+
+            ⇥ Logout
+
+        </a>
+
+    </aside>
+
+
+    <main class="main">
+
+        <header class="topbar">
+
+            <div class="mobile-brand">
+
+                <span class="brand-mark">◈</span>
+
+                Capacity Connect
+
+            </div>
+
+
+            <div></div>
+
+
+            <div class="user-mini">
+
+                <span>🔔</span>
+
+                <span class="avatar">
+                    {{ current_user['name'][0] }}
+                </span>
+
+                <span>
+                    {{ current_user['name'] }}
+                </span>
+
+            </div>
+
+        </header>
+
+
+        {% with messages =
+        get_flashed_messages(with_categories=true) %}
+
+            {% for category, message in messages %}
+
+                <div class="alert {{ category }}">
+                    {{ message }}
+                </div>
+
+            {% endfor %}
+
+        {% endwith %}
+
+
+        {% block content %}
+
+        {% endblock %}
+
+    </main>
+
+</div>
+
+
+{% else %}
+
+    {% with messages =
+    get_flashed_messages(with_categories=true) %}
+
+        {% for category, message in messages %}
+
+            <div class="alert floating {{ category }}">
+                {{ message }}
+            </div>
+
+        {% endfor %}
+
+    {% endwith %}
+
+
+    {% block public_content %}
+
+    {% endblock %}
+
+{% endif %}
+
+</body>
+
+</html>

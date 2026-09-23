@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-head">
+
+    <div>
+
+        <p class="eyebrow">
+            ADMIN • COMMUNICATION
+        </p>
+
+        <h1>
+            Announcements
+        </h1>
+
+        <p>
+            Publish notifications,
+            announcements, achievements
+            and new learning content.
+        </p>
+
+    </div>
+
+</div>
+
+
+<div class="two-col">
+
+
+<form method="post"
+      class="card form-grid">
+
+
+    <h3>
+        Publish Update
+    </h3>
+
+
+    <label>
+
+        Title
+
+        <input
+            name="title"
+            required
+            placeholder="New Learning Content">
+
+    </label>
+
+
+    <label>
+
+        Type
+
+        <select name="kind">
+
+            <option>
+                Announcement
+            </option>
+
+            <option>
+                Achievement
+            </option>
+
+            <option>
+                Learning
+            </option>
+
+            <option>
+                Assessment
+            </option>
+
+        </select>
+
+    </label>
+
+
+    <label>
+
+        Message
+
+        <textarea
+            name="message"
+            required>
+        </textarea>
+
+    </label>
+
+
+    <button class="btn primary">
+
+        Publish
+
+    </button>
+
+</form>
+
+
+<section class="card">
+
+    <h3>
+        Published Updates
+    </h3>
+
+
+    {% for n in announcements %}
+
+    <div class="notice">
+
+        <span>
+            ♧
+        </span>
+
+
+        <div>
+
+            <b>
+                {{ n['title'] }}
+            </b>
+
+            <small>
+                {{ n['message'] }}
+            </small>
+
+            <em>
+
+                {{ n['kind'] }}
+
+                •
+
+                {{ n['created_at'] }}
+
+            </em>
+
+        </div>
+
+    </div>
+
+
+    {% endfor %}
+
+</section>
+
+</div>
+
+{% endblock %}

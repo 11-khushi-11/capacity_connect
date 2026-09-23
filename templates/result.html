@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="result-wrap">
+
+    <div class="card result-card">
+
+        <div class="trophy">
+            🏆
+        </div>
+
+
+        <p class="eyebrow">
+            ASSESSMENT RESULT
+        </p>
+
+
+        <h1>
+            {{ attempt['title'] }}
+        </h1>
+
+
+        <p>
+            Completed on
+            {{ attempt['completed_at'] }}
+        </p>
+
+
+        <div class="score-circle">
+
+            <b>
+                {{ attempt['score'] }}
+                /
+                {{ attempt['total'] }}
+            </b>
+
+            <span>
+
+                {{
+                    (
+                        attempt['score']
+                        /
+                        attempt['total']
+                        * 100
+                    )|round|int
+                }}%
+
+            </span>
+
+        </div>
+
+
+        <div class="result-grid">
+
+            <div>
+
+                <b>
+                    {{ attempt['score'] }}
+                </b>
+
+                <small>
+                    Correct Answers
+                </small>
+
+            </div>
+
+
+            <div>
+
+                <b>
+                    {{
+                        attempt['total']
+                        -
+                        attempt['score']
+                    }}
+                </b>
+
+                <small>
+                    Incorrect Answers
+                </small>
+
+            </div>
+
+
+            <div>
+
+                <b>
+                    Completed
+                </b>
+
+                <small>
+                    Status
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <div>
+
+            <a class="btn primary"
+               href="{{ url_for('certificates') }}">
+
+                View Certificates
+
+            </a>
+
+
+            <a class="btn outline"
+               href="{{ url_for('dashboard') }}">
+
+                Back to Dashboard
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

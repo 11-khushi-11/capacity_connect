@@ -1,0 +1,303 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-head">
+
+    <div>
+
+        <p class="eyebrow">
+            TRAINEE PORTAL
+        </p>
+
+        <h1>
+            Welcome, {{ user['name'] }} 👋
+        </h1>
+
+        <p>
+            Continue your learning journey
+            and achieve your goals.
+        </p>
+
+    </div>
+
+</div>
+
+
+<div class="stats-grid">
+
+    <div class="stat">
+        <span>▣</span>
+        <b>{{ enrolled|length }}</b>
+        <small>My Courses</small>
+    </div>
+
+
+    <div class="stat">
+        <span>✓</span>
+        <b>{{ results|length }}</b>
+        <small>Completed</small>
+    </div>
+
+
+    <div class="stat">
+        <span>◉</span>
+        <b>{{ pending|length }}</b>
+        <small>Pending Tests</small>
+    </div>
+
+
+    <div class="stat">
+        <span>▤</span>
+
+        <b>
+            {{ user['certificates'].split(',')|length
+               if user['certificates'] else 0 }}
+        </b>
+
+        <small>Certificates</small>
+    </div>
+
+</div>
+
+
+<div class="two-col">
+
+    <section class="card">
+
+        <div class="section-title">
+
+            <h3>Continue Learning</h3>
+
+            <a href="{{ url_for('courses') }}">
+                View All
+            </a>
+
+        </div>
+
+
+        {% for c in enrolled %}
+
+        <div class="course-row">
+
+            <div class="course-icon">
+                📊
+            </div>
+
+
+            <div class="grow">
+
+                <b>{{ c['title'] }}</b>
+
+                <small>
+                    {{ c['subject'] }}
+                    •
+                    {{ c['level'] }}
+                </small>
+
+
+                <div class="progress">
+
+                    <i style="width:{{ c['progress'] }}%"></i>
+
+                </div>
+
+
+                <small>
+                    {{ c['progress'] }}% complete
+                </small>
+
+            </div>
+
+
+            <a class="btn primary small"
+               href="{{ url_for(
+                    'course_detail',
+                    course_id=c['id']
+               ) }}">
+
+                Continue
+
+            </a>
+
+        </div>
+
+        {% else %}
+
+        <div class="empty">
+
+            You are not enrolled in a course yet.
+
+            <a href="{{ url_for('courses') }}">
+                Explore courses →
+            </a>
+
+        </div>
+
+        {% endfor %}
+
+    </section>
+
+
+    <section class="card">
+
+        <div class="section-title">
+
+            <h3>Upcoming Assessments</h3>
+
+        </div>
+
+
+        {% for a in pending %}
+
+        <a class="list-row"
+           href="{{ url_for(
+                'take_assessment',
+                assessment_id=a['id']
+           ) }}">
+
+            <span>◉</span>
+
+            <div>
+
+                <b>{{ a['title'] }}</b>
+
+                <small>
+                    Deadline:
+                    {{ a['deadline'] or 'Open' }}
+                    •
+                    {{ a['duration'] }} min
+                </small>
+
+            </div>
+
+            <span>›</span>
+
+        </a>
+
+        {% else %}
+
+        <div class="empty">
+            No pending assessments.
+        </div>
+
+        {% endfor %}
+
+    </section>
+
+</div>
+
+
+<div class="two-col">
+
+    <section class="card">
+
+        <div class="section-title">
+
+            <h3>Recommended Courses</h3>
+
+            <a href="{{ url_for('courses') }}">
+                View All
+            </a>
+
+        </div>
+
+
+        {% for c in [
+            ("Machine Learning Basics",
+             "Intermediate • 6 weeks"),
+
+            ("Weather Forecasting",
+             "Intermediate • 5 weeks"),
+
+            ("Data Visualization",
+             "Beginner • 3 weeks")
+        ] %}
+
+        <div class="list-row">
+
+            <span class="course-icon">
+                ◈
+            </span>
+
+            <div>
+
+                <b>{{ c[0] }}</b>
+
+                <small>{{ c[1] }}</small>
+
+            </div>
+
+            <span>›</span>
+
+        </div>
+
+        {% endfor %}
+
+    </section>
+
+
+    <section class="card">
+
+        <div class="section-title">
+
+            <h3>Recent Results</h3>
+
+            <a href="{{ url_for('certificates') }}">
+                Certificates
+            </a>
+
+        </div>
+
+
+        {% for r in results %}
+
+        <div class="list-row">
+
+            <span>▤</span>
+
+            <div>
+
+                <b>{{ r['title'] }}</b>
+
+                <small>
+
+                    {{ r['course_title'] }}
+
+                    •
+
+                    Score:
+                    {{ r['score'] }}/{{ r['total'] }}
+
+                </small>
+
+            </div>
+
+
+            <strong>
+
+                {{
+                    (
+                        r['score'] /
+                        r['total'] *
+                        100
+                    )|round|int
+                }}%
+
+            </strong>
+
+        </div>
+
+        {% else %}
+
+        <div class="empty">
+            No results yet.
+        </div>
+
+        {% endfor %}
+
+    </section>
+
+</div>
+
+{% endblock %}

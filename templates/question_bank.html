@@ -1,0 +1,304 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-head">
+
+    <div>
+
+        <p class="eyebrow">
+            TRAINER TOOLS
+        </p>
+
+        <h1>
+            Question Bank
+        </h1>
+
+        <p>
+            Create, search and manage
+            assessment questions.
+        </p>
+
+    </div>
+
+
+    <a class="btn primary"
+       href="{{ url_for('create_assessment') }}">
+
+        + Create Assessment
+
+    </a>
+
+</div>
+
+
+<div class="card table-card">
+
+    <div class="table-tools">
+
+        <input
+            placeholder="Search questions..."
+            id="search"
+            oninput="filterRows()">
+
+
+        <select>
+
+            <option>
+                Subject: All
+            </option>
+
+        </select>
+
+
+        <select>
+
+            <option>
+                Difficulty: All
+            </option>
+
+        </select>
+
+    </div>
+
+
+    <table>
+
+        <thead>
+
+            <tr>
+
+                <th>Q</th>
+
+                <th>Question</th>
+
+                <th>Subject</th>
+
+                <th>Difficulty</th>
+
+                <th>Action</th>
+
+            </tr>
+
+        </thead>
+
+
+        <tbody id="rows">
+
+        {% for q in questions %}
+
+        <tr>
+
+            <td>
+                Q{{ loop.index }}
+            </td>
+
+            <td>
+                {{ q['question'] }}
+            </td>
+
+            <td>
+                {{ q['subject'] }}
+            </td>
+
+            <td>
+
+                <span class="difficulty
+                    {{ q['difficulty']|lower }}">
+
+                    {{ q['difficulty'] }}
+
+                </span>
+
+            </td>
+
+            <td>
+                ✎ &nbsp; 🗑
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+
+<div class="card">
+
+    <h3>
+        Add Question
+    </h3>
+
+
+    <form method="post"
+          class="form-grid two">
+
+
+        <label>
+
+            Course
+
+            <select name="course_id">
+
+                <option value="">
+                    General
+                </option>
+
+                {% for c in courses %}
+
+                <option value="{{ c['id'] }}">
+
+                    {{ c['title'] }}
+
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+        </label>
+
+
+        <label>
+
+            Subject
+
+            <input
+                name="subject"
+                required
+                placeholder="Python">
+
+        </label>
+
+
+        <label class="wide">
+
+            Question
+
+            <textarea
+                name="question"
+                required>
+            </textarea>
+
+        </label>
+
+
+        <label>
+
+            Option A
+
+            <input
+                name="option_a"
+                required>
+
+        </label>
+
+
+        <label>
+
+            Option B
+
+            <input
+                name="option_b"
+                required>
+
+        </label>
+
+
+        <label>
+
+            Option C
+
+            <input
+                name="option_c"
+                required>
+
+        </label>
+
+
+        <label>
+
+            Option D
+
+            <input
+                name="option_d"
+                required>
+
+        </label>
+
+
+        <label>
+
+            Correct
+
+            <select name="correct">
+
+                <option>A</option>
+                <option>B</option>
+                <option>C</option>
+                <option>D</option>
+
+            </select>
+
+        </label>
+
+
+        <label>
+
+            Difficulty
+
+            <select name="difficulty">
+
+                <option>Easy</option>
+                <option>Medium</option>
+                <option>Hard</option>
+
+            </select>
+
+        </label>
+
+
+        <button class="btn primary">
+
+            Add Question
+
+        </button>
+
+    </form>
+
+</div>
+
+
+<script>
+
+function filterRows(){
+
+    let value =
+        document
+        .getElementById("search")
+        .value
+        .toLowerCase();
+
+
+    document
+        .querySelectorAll("#rows tr")
+        .forEach(function(row){
+
+            row.style.display =
+                row.innerText
+                .toLowerCase()
+                .includes(value)
+                ? ""
+                : "none";
+
+        });
+
+}
+
+</script>
+
+{% endblock %}

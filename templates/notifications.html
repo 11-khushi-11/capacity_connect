@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-head">
+
+    <div>
+
+        <p class="eyebrow">
+            UPDATES
+        </p>
+
+        <h1>
+            Notifications
+        </h1>
+
+        <p>
+            Stay updated with learning content
+            and platform activities.
+        </p>
+
+    </div>
+
+</div>
+
+
+<div class="card">
+
+{% for n in notifications %}
+
+<div class="notice">
+
+    <span>
+        ♧
+    </span>
+
+
+    <div>
+
+        <b>
+            {{ n['title'] }}
+        </b>
+
+        <small>
+            {{ n['message'] }}
+        </small>
+
+        <em>
+            {{ n['kind'] }}
+            •
+            {{ n['created_at'] }}
+        </em>
+
+    </div>
+
+</div>
+
+
+{% else %}
+
+<div class="empty">
+    No notifications.
+</div>
+
+{% endfor %}
+
+</div>
+
+{% endblock %}

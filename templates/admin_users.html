@@ -1,0 +1,172 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-head">
+
+    <div>
+
+        <p class="eyebrow">
+            ADMIN • GOVERNANCE
+        </p>
+
+        <h1>
+            User Management
+        </h1>
+
+        <p>
+            Approve new users and manage
+            role assignments.
+        </p>
+
+    </div>
+
+</div>
+
+
+<div class="card table-card">
+
+<table>
+
+<thead>
+
+<tr>
+
+    <th>User</th>
+
+    <th>Email</th>
+
+    <th>Role</th>
+
+    <th>Status</th>
+
+    <th>Role Actions</th>
+
+</tr>
+
+</thead>
+
+
+<tbody>
+
+
+{% for u in users %}
+
+<tr>
+
+
+<td>
+
+    <b>
+        {{ u['name'] }}
+    </b>
+
+    <small>
+        {{ u['created_at'] }}
+    </small>
+
+</td>
+
+
+<td>
+    {{ u['email'] }}
+</td>
+
+
+<td>
+
+    <span class="tag">
+        {{ u['role'] }}
+    </span>
+
+</td>
+
+
+<td>
+
+{% if u['approved'] %}
+
+    <span class="status good">
+        Approved
+    </span>
+
+{% else %}
+
+    <span class="status pending">
+        Pending
+    </span>
+
+{% endif %}
+
+</td>
+
+
+<td class="actions">
+
+
+{% if not u['approved'] %}
+
+<a href="{{ url_for(
+    'admin_user_action',
+    user_id=u['id'],
+    action='approve'
+) }}">
+
+    Approve
+
+</a>
+
+{% endif %}
+
+
+<a href="{{ url_for(
+    'admin_user_action',
+    user_id=u['id'],
+    action='trainee'
+) }}">
+
+    Trainee
+
+</a>
+
+
+<a href="{{ url_for(
+    'admin_user_action',
+    user_id=u['id'],
+    action='trainer'
+) }}">
+
+    Trainer
+
+</a>
+
+
+{% if u['role']!='admin' %}
+
+<a href="{{ url_for(
+    'admin_user_action',
+    user_id=u['id'],
+    action='reject'
+) }}">
+
+    Suspend
+
+</a>
+
+{% endif %}
+
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+
+</tbody>
+
+</table>
+
+</div>
+
+{% endblock %}

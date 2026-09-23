@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-head">
+
+    <div>
+
+        <p class="eyebrow">
+            LEARNING HUB
+        </p>
+
+        <h1>Courses</h1>
+
+        <p>
+            Explore structured courses
+            and build your competencies.
+        </p>
+
+    </div>
+
+</div>
+
+
+<div class="course-grid">
+
+{% for c in courses %}
+
+<div class="course-card">
+
+    <div class="course-cover">
+
+        {{ '📊' if loop.index%2 else '🧠' }}
+
+    </div>
+
+
+    <div class="course-body">
+
+        <span class="tag">
+            {{ c['subject'] }}
+        </span>
+
+
+        <h3>
+            {{ c['title'] }}
+        </h3>
+
+
+        <p>
+            {{ c['description'] }}
+        </p>
+
+
+        <small>
+
+            👩‍🏫
+            {{ c['trainer_name'] or 'Trainer' }}
+
+            •
+
+            ⏱
+            {{ c['duration'] }}
+
+        </small>
+
+
+        <div class="card-footer">
+
+            <span>
+                {{ c['level'] }}
+                •
+                {{ c['enrolled_count'] }}
+                enrolled
+            </span>
+
+
+            <a class="btn primary small"
+               href="{{ url_for(
+                    'course_detail',
+                    course_id=c['id']
+               ) }}">
+
+                Open Course
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+{% endblock %}

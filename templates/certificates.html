@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-head">
+
+    <div>
+
+        <p class="eyebrow">
+            ACHIEVEMENTS
+        </p>
+
+        <h1>
+            Certificates
+        </h1>
+
+        <p>
+            Certificates earned through
+            successful assessments.
+        </p>
+
+    </div>
+
+</div>
+
+
+<div class="certificate-grid">
+
+{% for c in certificates %}
+
+<div class="certificate">
+
+    <div class="cert-logo">
+        ◈
+    </div>
+
+
+    <p>
+        CAPACITY CONNECT
+    </p>
+
+
+    <h2>
+        Certificate of Achievement
+    </h2>
+
+
+    <p>
+        This certifies that
+    </p>
+
+
+    <h3>
+        {{ current_user['name'] }}
+    </h3>
+
+
+    <p>
+
+        successfully completed
+
+        <b>
+            {{ c['course_title'] }}
+        </b>
+
+        assessment with
+
+        {{
+            (
+                c['score']
+                /
+                c['total']
+                *
+                100
+            )|round|int
+        }}%
+
+        score.
+
+    </p>
+
+
+    <div class="cert-footer">
+
+        <span>
+            SIH26075
+        </span>
+
+        <span>
+            {{ c['completed_at'][:10] }}
+        </span>
+
+    </div>
+
+</div>
+
+
+{% else %}
+
+<div class="card empty">
+
+    Complete an assessment with
+    at least 60% to earn a certificate.
+
+</div>
+
+{% endfor %}
+
+</div>
+
+{% endblock %}

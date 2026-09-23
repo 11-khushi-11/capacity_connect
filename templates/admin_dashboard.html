@@ -1,0 +1,245 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-head">
+
+    <div>
+
+        <p class="eyebrow">
+            ADMINISTRATION
+        </p>
+
+        <h1>
+            Welcome, Admin 👋
+        </h1>
+
+        <p>
+            Monitor the complete
+            capacity-building ecosystem.
+        </p>
+
+    </div>
+
+</div>
+
+
+<div class="stats-grid admin-stats">
+
+
+{% for label,key,icon in [
+
+    ('Total Users','users','♙'),
+
+    ('Trainees','trainees','🎓'),
+
+    ('Trainers','trainers','👩‍🏫'),
+
+    ('Courses','courses','▣'),
+
+    ('Assessments','assessments','◉'),
+
+    ('Attempts','attempts','✓')
+
+] %}
+
+
+<div class="stat">
+
+    <span>
+        {{ icon }}
+    </span>
+
+    <b>
+        {{ stats[key] }}
+    </b>
+
+    <small>
+        {{ label }}
+    </small>
+
+</div>
+
+
+{% endfor %}
+
+</div>
+
+
+<div class="two-col">
+
+
+<section class="card">
+
+    <div class="section-title">
+
+        <h3>
+            Course Enrolment
+        </h3>
+
+        <span>
+            Overview
+        </span>
+
+    </div>
+
+
+    <div class="chart large">
+
+        <i style="height:42%"></i>
+
+        <i style="height:58%"></i>
+
+        <i style="height:35%"></i>
+
+        <i style="height:70%"></i>
+
+        <i style="height:82%"></i>
+
+        <i style="height:64%"></i>
+
+    </div>
+
+</section>
+
+
+<section class="card">
+
+    <h3>
+        System Status
+    </h3>
+
+
+    <div class="status-row">
+
+        <span>✓</span>
+
+        <div>
+
+            <b>
+                User Approval
+            </b>
+
+            <small>
+
+                {{ stats['pending_users'] }}
+                pending requests
+
+            </small>
+
+        </div>
+
+
+        <a href="{{ url_for('admin_users') }}">
+            Review
+        </a>
+
+    </div>
+
+
+    <div class="status-row">
+
+        <span>✓</span>
+
+        <div>
+
+            <b>
+                Competency Mapping
+            </b>
+
+            <small>
+                Trainer matching ready
+            </small>
+
+        </div>
+
+
+        <a href="{{ url_for('competency_mapping') }}">
+            Open
+        </a>
+
+    </div>
+
+
+    <div class="status-row">
+
+        <span>✓</span>
+
+        <div>
+
+            <b>
+                Announcements
+            </b>
+
+            <small>
+                Publish platform updates
+            </small>
+
+        </div>
+
+
+        <a href="{{ url_for('announcements') }}">
+            Manage
+        </a>
+
+    </div>
+
+</section>
+
+</div>
+
+
+<div class="quick-actions">
+
+
+<a class="card action-card"
+   href="{{ url_for('admin_users') }}">
+
+    ♙
+
+    <b>
+        User Management
+    </b>
+
+    <small>
+        Approve and manage roles
+    </small>
+
+</a>
+
+
+<a class="card action-card"
+   href="{{ url_for('competency_mapping') }}">
+
+    ✦
+
+    <b>
+        Competency Mapping
+    </b>
+
+    <small>
+        Find suitable trainers
+    </small>
+
+</a>
+
+
+<a class="card action-card"
+   href="{{ url_for('announcements') }}">
+
+    ♧
+
+    <b>
+        Announcements
+    </b>
+
+    <small>
+        Publish news and achievements
+    </small>
+
+</a>
+
+
+</div>
+
+{% endblock %}

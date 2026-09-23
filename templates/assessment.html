@@ -1,0 +1,241 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="assessment-head">
+
+    <div>
+
+        <p class="eyebrow">
+            MCQ ASSESSMENT
+        </p>
+
+        <h1>
+            {{ assessment['title'] }}
+        </h1>
+
+        <p>
+
+            {{ assessment['course_title'] }}
+
+            •
+
+            {{ assessment['duration'] }}
+            minutes
+
+        </p>
+
+    </div>
+
+
+    <div class="timer"
+         id="timer">
+
+        {{ assessment['duration'] }}:00
+
+    </div>
+
+</div>
+
+
+<form method="post"
+      class="assessment-layout"
+      id="assessmentForm">
+
+
+<section>
+
+{% for q in questions %}
+
+<div class="question card">
+
+    <div class="question-number">
+
+        Question
+        {{ loop.index }}
+        of
+        {{ questions|length }}
+
+    </div>
+
+
+    <h3>
+        {{ q['question'] }}
+    </h3>
+
+
+    <label class="option">
+
+        <input
+            type="radio"
+            name="q{{ q['id'] }}"
+            value="A"
+            required>
+
+        <span>A</span>
+
+        {{ q['option_a'] }}
+
+    </label>
+
+
+    <label class="option">
+
+        <input
+            type="radio"
+            name="q{{ q['id'] }}"
+            value="B">
+
+        <span>B</span>
+
+        {{ q['option_b'] }}
+
+    </label>
+
+
+    <label class="option">
+
+        <input
+            type="radio"
+            name="q{{ q['id'] }}"
+            value="C">
+
+        <span>C</span>
+
+        {{ q['option_c'] }}
+
+    </label>
+
+
+    <label class="option">
+
+        <input
+            type="radio"
+            name="q{{ q['id'] }}"
+            value="D">
+
+        <span>D</span>
+
+        {{ q['option_d'] }}
+
+    </label>
+
+</div>
+
+{% endfor %}
+
+
+<button class="btn primary big">
+
+    Submit Assessment
+
+</button>
+
+</section>
+
+
+<aside class="card exam-info">
+
+    <h3>
+        Assessment Info
+    </h3>
+
+
+    <div>
+
+        <b>
+            {{ questions|length }}
+        </b>
+
+        <small>
+            Questions
+        </small>
+
+    </div>
+
+
+    <div>
+
+        <b>
+            {{ assessment['duration'] }}
+            min
+        </b>
+
+        <small>
+            Time Limit
+        </small>
+
+    </div>
+
+
+    <div>
+
+        <b>
+            MCQ
+        </b>
+
+        <small>
+            Question Type
+        </small>
+
+    </div>
+
+
+    <hr>
+
+
+    <p>
+
+        Choose one answer for every
+        question. The assessment is
+        submitted when the timer ends.
+
+    </p>
+
+</aside>
+
+</form>
+
+
+<script>
+
+let seconds =
+    {{ assessment['duration'] }} * 60;
+
+
+setInterval(function(){
+
+    if(seconds <= 0){
+
+        document
+            .getElementById(
+                'assessmentForm'
+            )
+            .submit();
+
+        return;
+
+    }
+
+
+    seconds--;
+
+
+    let minutes =
+        Math.floor(seconds / 60);
+
+    let remaining =
+        seconds % 60;
+
+
+    document
+        .getElementById('timer')
+        .textContent =
+        minutes + ":" +
+        String(remaining).padStart(2, '0');
+
+}, 1000);
+
+</script>
+
+{% endblock %}

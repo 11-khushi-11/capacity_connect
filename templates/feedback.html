@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-head">
+
+    <div>
+
+        <p class="eyebrow">
+            FEEDBACK
+        </p>
+
+        <h1>
+            My Feedback
+        </h1>
+
+        <p>
+            Your course and training feedback
+            helps improve learning content.
+        </p>
+
+    </div>
+
+</div>
+
+
+<div class="card">
+
+{% for f in feedback %}
+
+<div class="list-row">
+
+    <span>
+        ♡
+    </span>
+
+
+    <div>
+
+        <b>
+            {{ f['title'] }}
+        </b>
+
+        <small>
+            {{ f['message'] }}
+        </small>
+
+    </div>
+
+
+    <strong>
+        {{ f['rating'] }}/5
+    </strong>
+
+</div>
+
+
+{% else %}
+
+<div class="empty">
+
+    No feedback submitted yet.
+
+</div>
+
+{% endfor %}
+
+</div>
+
+{% endblock %}

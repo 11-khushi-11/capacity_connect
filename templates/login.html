@@ -1,0 +1,169 @@
+{% extends "base.html" %}
+
+{% block public_content %}
+
+<div class="auth-page">
+
+    <div class="auth-card">
+
+        <div class="auth-left">
+
+            <div class="auth-brand">
+
+                <span class="brand-mark">◈</span>
+
+                Capacity Connect
+
+            </div>
+
+
+            <h1>Welcome Back!</h1>
+
+            <p>
+                Login to continue your learning journey.
+            </p>
+
+
+            <form method="post">
+
+                <label>
+                    Email / Username
+
+                    <input
+                        name="email"
+                        type="email"
+                        required
+                        placeholder="you@example.com">
+                </label>
+
+
+                <label>
+                    Password
+
+                    <input
+                        name="password"
+                        type="password"
+                        required
+                        placeholder="••••••••">
+                </label>
+
+
+                <div class="forgot">
+                    Forgot Password?
+                </div>
+
+
+                <button class="btn primary full">
+                    Login
+                </button>
+
+            </form>
+
+
+            <div class="divider">
+                or
+            </div>
+
+
+            <p class="muted center">
+                Login as
+            </p>
+
+
+            <div class="demo-roles">
+
+                <button onclick="fillLogin(
+                    'trainee@capacityconnect.com',
+                    'trainee123'
+                )">
+
+                    🎓
+                    <span>Trainee</span>
+
+                </button>
+
+
+                <button onclick="fillLogin(
+                    'trainer@capacityconnect.com',
+                    'trainer123'
+                )">
+
+                    👩‍🏫
+                    <span>Trainer</span>
+
+                </button>
+
+
+                <button onclick="fillLogin(
+                    'admin@capacityconnect.com',
+                    'admin123'
+                )">
+
+                    🛡
+                    <span>Admin</span>
+
+                </button>
+
+            </div>
+
+
+            <p class="center">
+
+                Don't have an account?
+
+                <a href="{{ url_for('register') }}">
+                    Register
+                </a>
+
+            </p>
+
+        </div>
+
+
+        <div class="auth-visual">
+
+            <div>
+
+                <b>Better Training.</b>
+                <br>
+
+                <b>Better Forecasting.</b>
+                <br>
+
+                <b>A Safer Tomorrow.</b>
+
+            </div>
+
+
+            <div class="mini-tower">
+
+                <i></i>
+                <i></i>
+                <i></i>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+function fillLogin(email, password) {
+
+    document.querySelector(
+        '[name=email]'
+    ).value = email;
+
+    document.querySelector(
+        '[name=password]'
+    ).value = password;
+
+}
+
+</script>
+
+{% endblock %}

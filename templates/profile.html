@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-head">
+
+    <div>
+
+        <p class="eyebrow">
+            PROFILE
+        </p>
+
+        <h1>
+            My Professional Profile
+        </h1>
+
+        <p>
+            Keep your professional information
+            current for competency mapping.
+        </p>
+
+    </div>
+
+
+    <div class="avatar big">
+        {{ user['name'][0] }}
+    </div>
+
+</div>
+
+
+<form class="card form-grid"
+      method="post">
+
+
+    <div class="profile-top">
+
+        <div class="avatar huge">
+            {{ user['name'][0] }}
+        </div>
+
+
+        <div>
+
+            <h2>
+                {{ user['name'] }}
+            </h2>
+
+            <span class="tag">
+                {{ user['role']|title }}
+            </span>
+
+            <p>
+                {{ user['email'] }}
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <label>
+
+        Qualifications
+
+        <textarea name="qualification">
+{{ user['qualification'] }}</textarea>
+
+    </label>
+
+
+    <label>
+
+        Work Experience
+
+        <textarea name="experience">
+{{ user['experience'] }}</textarea>
+
+    </label>
+
+
+    <label>
+
+        Interests
+
+        <textarea name="interests">
+{{ user['interests'] }}</textarea>
+
+    </label>
+
+
+    <label>
+
+        Skills
+
+        <textarea name="skills">
+{{ user['skills'] }}</textarea>
+
+    </label>
+
+
+    <label>
+
+        Certificates
+
+        <textarea name="certificates">
+{{ user['certificates'] }}</textarea>
+
+    </label>
+
+
+    <button class="btn primary">
+
+        Save Profile
+
+    </button>
+
+</form>
+
+{% endblock %}
