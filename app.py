@@ -1,5 +1,7 @@
 import os
 import sqlite3
+import smtplib
+from email.message import EmailMessage
 from itsdangerous import URLSafeTimedSerializer, SignatureExpired, BadSignature
 from functools import wraps
 from flask import Flask, render_template, request, redirect, url_for, session, flash, g, send_from_directory
@@ -1031,7 +1033,46 @@ def forgot_password():
                 _external=True
             )
 
-            print("PASSWORD RESET LINK:", reset_link)
+                        msg = EmailMessage()
+
+            msg["Subject"] = "Reset Your Capacity Connect Password"
+            msg["From"] = os.getenv("MAIL_DEFAULT_SENDER")
+            msg["To"] = email
+
+            msg.set_content(f"""
+Hello {user['name']},
+
+We received a request to reset your Capacity Connect password.
+
+Click the link below to create a new password:
+
+{reset_link}
+
+This link will expire in 30 minutes.
+
+If you did not request this, please ignore this email.
+
+Regards,
+Capacity Connect Team
+""")
+
+            try:
+                with smtplib.SMTP(
+                    os.getenv("MAIL_SERVER"),
+                    int(os.getenv("MAIL_PORT", 587))
+                ) as server:
+
+                    server.starttls()
+
+                    server.login(
+                        os.getenv("MAIL_USERNAME"),
+                        os.getenv("MAIL_PASSWORD")
+                    )
+
+                    server.send_message(msg)
+
+            except Exception:
+                app.logger.exception("Password reset email failed")
 
         flash(
             "If an account exists with this email, password reset instructions will be provided.",
