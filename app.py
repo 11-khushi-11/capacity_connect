@@ -1033,7 +1033,7 @@ def forgot_password():
                 _external=True
             )
 
-                        msg = EmailMessage()
+            msg = EmailMessage()
 
             msg["Subject"] = "Reset Your Capacity Connect Password"
             msg["From"] = os.getenv("MAIL_DEFAULT_SENDER")
