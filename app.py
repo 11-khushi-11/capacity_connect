@@ -1,5 +1,6 @@
 import os
 import sqlite3
+from itsdangerous import URLSafeTimedSerializer, SignatureExpired, BadSignature
 from functools import wraps
 from flask import Flask, render_template, request, redirect, url_for, session, flash, g, send_from_directory
 from werkzeug.security import generate_password_hash, check_password_hash
@@ -997,6 +998,103 @@ def login():
 
 
     return render_template("login.html")
+
+# ---------------------------------------------------------
+# FORGOT PASSWORD
+# ---------------------------------------------------------
+
+@app.route("/forgot-password", methods=["GET", "POST"])
+def forgot_password():
+
+    if request.method == "POST":
+
+        email = request.form.get("email", "").strip().lower()
+
+        user = query(
+            "SELECT * FROM users WHERE email=?",
+            (email,),
+            one=True
+        )
+
+        if user:
+
+            serializer = URLSafeTimedSerializer(app.secret_key)
+
+            token = serializer.dumps(
+                email,
+                salt="password-reset"
+            )
+
+            reset_link = url_for(
+                "reset_password",
+                token=token,
+                _external=True
+            )
+
+            print("PASSWORD RESET LINK:", reset_link)
+
+        flash(
+            "If an account exists with this email, password reset instructions will be provided.",
+            "info"
+        )
+
+        return redirect(url_for("login"))
+
+    return render_template("forgot_password.html")
+
+
+# ---------------------------------------------------------
+# RESET PASSWORD
+# ---------------------------------------------------------
+
+@app.route("/reset-password/<token>", methods=["GET", "POST"])
+def reset_password(token):
+
+    serializer = URLSafeTimedSerializer(app.secret_key)
+
+    try:
+        email = serializer.loads(
+            token,
+            salt="password-reset",
+            max_age=1800
+        )
+
+    except (SignatureExpired, BadSignature):
+
+        flash("The password reset link is invalid or expired.", "danger")
+        return redirect(url_for("forgot_password"))
+
+    if request.method == "POST":
+
+        password = request.form.get("password", "")
+        confirm_password = request.form.get("confirm_password", "")
+
+        if len(password) < 8:
+
+            flash("Password must contain at least 8 characters.", "danger")
+
+        elif password != confirm_password:
+
+            flash("Passwords do not match.", "danger")
+
+        else:
+
+            execute(
+                """
+                UPDATE users
+                SET password=?
+                WHERE email=?
+                """,
+                (
+                    generate_password_hash(password),
+                    email
+                )
+            )
+
+            flash("Password changed successfully. Please login.", "success")
+            return redirect(url_for("login"))
+
+    return render_template("reset_password.html")
 
 
 # ---------------------------------------------------------
